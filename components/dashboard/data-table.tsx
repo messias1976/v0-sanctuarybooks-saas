@@ -9,7 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyIcon, EmptyTitle, EmptyDescription } from "@/components/ui/empty"
+import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyHeader } from "@/components/ui/empty"
 import { FileX2 } from "lucide-react"
 
 interface Column<T> {
@@ -33,12 +33,14 @@ export function DataTable<T extends { id: string }>({
 }: DataTableProps<T>) {
   if (data.length === 0) {
     return (
-      <Empty>
-        <EmptyIcon>
-          <FileX2 className="h-10 w-10" />
-        </EmptyIcon>
-        <EmptyTitle>{emptyMessage}</EmptyTitle>
-        <EmptyDescription>{emptyDescription}</EmptyDescription>
+      <Empty className="py-12">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <FileX2 className="h-5 w-5" />
+          </EmptyMedia>
+          <EmptyTitle>{emptyMessage}</EmptyTitle>
+          <EmptyDescription>{emptyDescription}</EmptyDescription>
+        </EmptyHeader>
       </Empty>
     )
   }
