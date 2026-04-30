@@ -27,6 +27,7 @@ const navigation = [
   { name: "Ofertas", href: "/dashboard/ofertas", icon: Gift },
   { name: "Despesas", href: "/dashboard/despesas", icon: Receipt },
   { name: "Relatorios", href: "/dashboard/relatorios", icon: BarChart3 },
+  { name: "Equipe", href: "/dashboard/equipe", icon: Settings, adminOnly: true },
 ]
 
 export function DashboardSidebar({ profile, church }: DashboardSidebarProps) {
